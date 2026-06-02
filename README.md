@@ -11,11 +11,11 @@ GitHub Pages-ready static site for Emily Fan's Amber WeChat Mini-Program GTM cas
 
 Repository name:
 
-`amber-wechat-gtm-demo`
+`amber-wechat-mp-demo`
 
 Expected GitHub Pages URL:
 
-`https://<github-username>.github.io/amber-wechat-gtm-demo/`
+`https://github.com/emfuzzylogic/gtm-amber-wechat-mp-demo/`
 
 ## Publish Notes
 

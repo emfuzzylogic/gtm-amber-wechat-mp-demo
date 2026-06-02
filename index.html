@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amber WeChat Mini-Program Demo App</title>
+  <style>
+    :root {
+      --amber: #ff9900;
+      --coral: #f43f72;
+      --ink: #111928;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --soft: #f6f7f9;
+      --cyan: #18c4d6;
+      --green: #12b76a;
+      --rose: #fff1f2;
+      --dark: #050608;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: radial-gradient(circle at 20% -10%, rgba(255,153,0,.18), transparent 34%), #08090b;
+      color: var(--ink);
+    }
+    .stage {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 430px minmax(420px, 1fr);
+      gap: 36px;
+      align-items: center;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px;
+    }
+    .phone {
+      width: 390px;
+      height: 844px;
+      border-radius: 34px;
+      overflow: hidden;
+      background: var(--soft);
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 28px 90px rgba(0,0,0,.55);
+      position: relative;
+    }
+    .screen { display: none; height: 100%; overflow: auto; background: var(--soft); }
+    .screen.active { display: block; }
+    .status {
+      height: 32px;
+      background: var(--ink);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .header {
+      height: 56px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .back {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      background: #fff;
+      color: var(--ink);
+      font-size: 22px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .app-title {
+      font-weight: 900;
+      font-size: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+    }
+    .toggle {
+      border: 0;
+      background: var(--ink);
+      color: #fff;
+      height: 30px;
+      border-radius: 999px;
+      padding: 0 11px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .content { padding: 16px; }
+    .search {
+      height: 46px;
+      background: #fff;
+      border: 1px solid #d8dbe2;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .search button, .round-btn {
+      border: 0;
+      background: var(--coral);
+      color: #fff;
+      border-radius: 999px;
+      height: 34px;
+      padding: 0 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 12px 0;
+    }
+    .tab {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .tab.active { background: #fff7e8; border-color: var(--amber); color: #9a5a00; }
+    .grid {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .icon {
+      border: 0;
+      background: #fff;
+      min-height: 76px;
+      cursor: pointer;
+      border-radius: 14px;
+    }
+    .glyph {
+      width: 32px;
+      height: 32px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--amber), var(--coral));
+      margin: 0 auto 8px;
+    }
+    .icon span { font-size: 10px; line-height: 1.15; font-weight: 900; display: block; }
+    .banner {
+      margin: 14px 0;
+      border-radius: 18px;
+      padding: 16px;
+      color: #fff;
+      background: linear-gradient(100deg, #ff9900, #ff3d23 52%, #f43f72);
+      min-height: 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner h2 { margin: 0 0 7px; font-size: 20px; line-height: 1.1; }
+    .banner p { margin: 0; font-size: 12px; opacity: .94; max-width: 280px; }
+    .banner button {
+      margin-top: 12px;
+      height: 32px;
+      border: 0;
+      border-radius: 999px;
+      padding: 0 14px;
+      background: #fff;
+      color: #cf3f00;
+      font-weight: 900;
+    }
+    h3 { margin: 18px 0 10px; font-size: 17px; line-height: 1.2; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 11px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    .feed {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .property {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: left;
+      cursor: pointer;
+    }
+    .photo {
+      height: 116px;
+      background: linear-gradient(135deg, #d9dde6, #a9b0bc);
+      position: relative;
+    }
+    .play, .save {
+      position: absolute;
+      top: 8px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 5px 8px;
+    }
+    .play { left: 8px; background: rgba(17,25,40,.8); }
+    .save { right: 8px; background: rgba(244,63,114,.92); }
+    .pbody { padding: 10px; }
+    .pbody b { display: block; font-size: 12px; margin-bottom: 4px; }
+    .tagline { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+    .tag {
+      background: var(--rose);
+      border: 1px solid #fb9cb9;
+      color: #be123c;
+      border-radius: 999px;
+      padding: 4px 6px;
+      font-size: 8px;
+      font-weight: 800;
+    }
+    .price { color: var(--coral); font-size: 12px; font-weight: 900; }
+    .media {
+      height: 230px;
+      background: linear-gradient(135deg, #e5e7eb, #aab2c2);
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: #374151;
+      font-weight: 900;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .media-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .offer { border-color: #ffcf80; background: #fff9ed; }
+    .room-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .mini-img { height: 74px; border-radius: 10px; background: #d1d5db; }
+    .bottom {
+      position: sticky;
+      bottom: 0;
+      background: rgba(255,255,255,.96);
+      border-top: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      gap: 10px;
+    }
+    .primary, .secondary {
+      flex: 1;
+      border-radius: 14px;
+      height: 46px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .primary { border: 0; background: var(--coral); color: #fff; }
+    .secondary { border: 1px solid var(--coral); background: #fff; color: var(--coral); }
+    .chatbox {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 540px;
+    }
+    .bubble {
+      max-width: 82%;
+      padding: 12px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.38;
+    }
+    .ai { background: #fff; border: 1px solid var(--line); }
+    .user { align-self: flex-end; background: var(--ink); color: #fff; }
+    .quick {
+      border: 1px solid var(--amber);
+      background: #fff7e8;
+      color: #9a5a00;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .support {
+      position: absolute;
+      right: 18px;
+      bottom: 88px;
+      z-index: 20;
+    }
+    .support button {
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 12px 34px rgba(17,25,40,.35);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .support .small { width: 54px; height: 54px; }
+    .support .expanded {
+      width: 292px;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: left;
+      background: var(--ink);
+      display: none;
+    }
+    .support.open .small { display: none; }
+    .support.open .expanded { display: block; }
+    .qr {
+      width: 190px;
+      height: 190px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: #fff;
+      margin: 20px auto;
+      padding: 28px;
+    }
+    .qr div {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: repeating-linear-gradient(45deg, #111928, #111928 10px, #fff 10px, #fff 20px);
+      opacity: .8;
+    }
+    .check {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      font-weight: 900;
+      margin: 20px auto 14px;
+    }
+    .meta {
+      color: #fff;
+      align-self: stretch;
+      padding: 24px 0;
+    }
+    .meta .kicker { color: var(--amber); font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .meta h1 { margin: 10px 0 14px; font-size: 44px; line-height: 1.02; max-width: 640px; }
+    .meta p { color: #cbd5e1; font-size: 17px; line-height: 1.58; max-width: 680px; }
+    .journey {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      max-width: 720px;
+    }
+    .step {
+      border: 1px solid #2a2f3a;
+      background: #101216;
+      color: #d6dbe5;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .step.active { border-color: var(--amber); color: #ffe8bd; background: rgba(255,153,0,.11); }
+    .gate {
+      margin-top: 22px;
+      border: 1px solid rgba(255,153,0,.35);
+      background: rgba(255,153,0,.08);
+      color: #ffe8bd;
+      border-radius: 14px;
+      padding: 14px;
+      max-width: 720px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    @media (max-width: 980px) {
+      .stage { grid-template-columns: 1fr; justify-items: center; }
+      .meta { width: min(390px, 100%); }
+      .journey { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="phone" aria-label="Amber WeChat demo">
+      <div class="screen active" data-screen="home">
+        <div class="status"><span>09:51</span><span>WeChat Mini Program</span></div>
+        <header class="header"><div class="left"><div class="app-title">Amber Student</div></div><button class="toggle">EN / 中文</button></header>
+        <div class="content">
+          <div class="search"><span>Search university, city, or property</span><button onclick="go('listings')">Go</button></div>
+          <div class="tabs"><div class="tab active">UK Stays</div><div class="tab">US Stays</div><div class="tab">Australia</div><div class="tab">Europe/Asia</div></div>
+          <div class="grid">
+            <button class="icon" onclick="go('listings')"><div class="glyph"></div><span>Rooms Near UCL/LSE</span></button>
+            <button class="icon" onclick="go('chat')"><div class="glyph"></div><span>No UK Guarantor</span></button>
+            <button class="icon" onclick="go('listings')"><div class="glyph"></div><span>Group Bookings</span></button>
+            <button class="icon" onclick="go('listings')"><div class="glyph"></div><span>Short-Term Stays</span></button>
+            <button class="icon" onclick="go('listings')"><div class="glyph"></div><span>Luxury Studios</span></button>
+            <button class="icon" onclick="go('listings')"><div class="glyph"></div><span>Ensuite Rooms</span></button>
+            <button class="icon" onclick="go('listings')"><div class="glyph"></div><span>Cashback Deals</span></button>
+            <button class="icon" onclick="go('chat')"><div class="glyph"></div><span>Instant Deposit</span></button>
+          </div>
+          <div class="banner"><h2>Unlock £500 CASHBACK on Group Bookings!</h2><p>Qunar-style high-contrast promo layer using Amber offer logic.</p><button onclick="go('listings')">Explore Deals</button></div>
+          <h3>Continue Your Search Journey</h3>
+          <div class="chips"><button class="chip" onclick="go('listings')">London</button><button class="chip" onclick="go('listings')">LSE</button><button class="chip" onclick="go('listings')">UCL</button></div>
+        </div>
+      </div>
+
+      <div class="screen" data-screen="listings">
+        <div class="status"><span>09:51</span><span>London Results</span></div>
+        <header class="header"><div class="left"><button class="back" onclick="go('home')">‹</button><div class="app-title">London Rooms</div></div><button class="toggle">EN / 中文</button></header>
+        <div class="content">
+          <div class="filters"><button class="chip">Sort</button><button class="chip">University</button><button class="chip">Budget</button><button class="chip">No Visa Risk</button></div>
+          <h3>Peer-Proof Feed Near LSE/UCL</h3>
+          <div class="feed">
+            <button class="property" onclick="go('detail')"><div class="photo"><span class="play">Walkthrough Vlog</span><span class="save">Save £500</span></div><div class="pbody"><b>Bloomsbury Janet Poole</b><div class="tagline"><span class="tag">2 Min Walk to LSE</span><span class="tag">No Visa Risk</span></div><div class="price">From £397/week</div></div></button>
+            <button class="property" onclick="go('detail')"><div class="photo"><span class="play">Vlog</span></div><div class="pbody"><b>Chapter Kings Cross</b><div class="tagline"><span class="tag">No Guarantor</span><span class="tag">Group Deal</span></div><div class="price">From £373/week</div></div></button>
+            <button class="property" onclick="go('detail')"><div class="photo"><span class="play">Vlog</span></div><div class="pbody"><b>IQ Vega London</b><div class="tagline"><span class="tag">Supermarket 5-Min</span></div><div class="price">From £401/week</div></div></button>
+            <button class="property" onclick="go('detail')"><div class="photo"><span class="save">Student Choice</span></div><div class="pbody"><b>Mannequin House</b><div class="tagline"><span class="tag">Transit Close</span></div><div class="price">From £279/week</div></div></button>
+          </div>
+        </div>
+        <div class="support" id="support1"><button class="small" onclick="toggleSupport('support1')">?</button><button class="expanded" onclick="go('chat')">Confused about Deposit? Chat with London Specialist Now</button></div>
+      </div>
+
+      <div class="screen" data-screen="detail">
+        <div class="status"><span>09:51</span><span>Property Detail</span></div>
+        <header class="header"><div class="left"><button class="back" onclick="go('listings')">‹</button><div class="app-title">Bloomsbury Janet Poole</div></div><button class="toggle">EN / 中文</button></header>
+        <div class="content">
+          <div class="media">Photos / Videos / 3D Views</div>
+          <div class="media-nav"><span class="chip">Photos (12)</span><span class="chip">Walkthrough Videos (3)</span><span class="chip">Neighborhood Vlog (2)</span></div>
+          <h3>2 Min Walk to UCL • London</h3>
+          <div class="tagline"><span class="tag">Verified Room</span><span class="tag">Chinese Supermarket 5-Min Walk</span><span class="tag">No Visa Risk</span></div>
+          <div class="card offer"><b>Amber Offers</b><p>Save up to £1500 when you bundle your Student Essentials.</p></div>
+          <div class="card room-row"><div class="mini-img"></div><div><b>Classic En-Suite</b><p>Available from 14 Apr 2026 · From £120/week</p><span class="tag">Private Bathroom</span> <span class="tag">Shared Kitchen</span></div></div>
+        </div>
+        <div class="bottom"><button class="secondary" onclick="go('chat')">Ask About Guarantor</button><button class="primary" onclick="go('chat')">Book Now</button></div>
+      </div>
+
+      <div class="screen" data-screen="chat">
+        <div class="status"><span>09:51</span><span>Booking Chat</span></div>
+        <header class="header"><div class="left"><button class="back" onclick="go('detail')">‹</button><div class="app-title">Booking Assistant</div></div><button class="toggle">EN / 中文</button></header>
+        <div class="content chatbox">
+          <div class="bubble ai">Hi Emily! Let's find your perfect London home near LSE.</div>
+          <div class="bubble ai">[Locked: Dynamic Conversion System Prompt - Fuzzylogic Tech Asset]</div>
+          <div class="chips"><button class="quick" onclick="reply('Budget < £1500')">Budget &lt; £1500</button><button class="quick" onclick="reply('No US Guarantor')">No US Guarantor</button><button class="quick" onclick="reply('Close to Transit')">Close to Transit</button></div>
+          <div id="chat-extra"></div>
+        </div>
+        <div class="bottom"><button class="secondary" onclick="go('listings')">Compare More</button><button class="primary" onclick="go('success')">Reserve Room</button></div>
+      </div>
+
+      <div class="screen" data-screen="success">
+        <div class="status"><span>09:51</span><span>Confirmed</span></div>
+        <header class="header"><div class="left"><button class="back" onclick="go('home')">‹</button><div class="app-title">Booking Confirmed</div></div><button class="toggle">EN / 中文</button></header>
+        <div class="content" style="text-align:center">
+          <div class="check">✓</div>
+          <h3>Your Room Is Reserved</h3>
+          <p>Next: join the verified cohort and receive move-in support.</p>
+          <div class="qr"><div></div></div>
+          <h3>Scan to Join Your Official LSE 2026 Chinese Student Cohort Group</h3>
+          <div class="card"><b>Personal Steward Card</b><p>Move-in checklist · SIM · Banking · Airport pickup · Parent reassurance pack</p></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="meta">
+      <div class="kicker">Clickable Demo App</div>
+      <h1>Amber WeChat journey translated through Qunar-style decision density.</h1>
+      <p>This is a low-fidelity, English-first Mini-Program demo for interview review. It shows the full journey from no-scroll discovery to peer-proof listings, room detail, chat-first booking, and private-domain cohort onboarding. All screens preserve the permanent EN / 中文 switch.</p>
+      <div class="journey">
+        <div class="step active" data-step="home">1 Home Grid</div>
+        <div class="step" data-step="listings">2 Peer Feed</div>
+        <div class="step" data-step="detail">3 Room Detail</div>
+        <div class="step" data-step="chat">4 Booking Chat</div>
+        <div class="step" data-step="success">5 Cohort Gate</div>
+      </div>
+      <div class="gate">Fuzzylogic Tech Service Gate: visual clutter math, prompt weights, advisor routing, moderation filters, and cohort decay models are locked proprietary assets, unlocked only through formal hire or consulting agreement.</div>
+    </aside>
+  </main>
+  <script>
+    function go(name) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.dataset.screen === name));
+      document.querySelectorAll('.step').forEach(s => s.classList.toggle('active', s.dataset.step === name));
+    }
+    function toggleSupport(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+    function reply(value) {
+      const extra = document.getElementById('chat-extra');
+      extra.innerHTML += `<div class="bubble user">${value}</div><div class="bubble ai">Got it. I found rooms matching ${value}. I can keep the data structured for advisor review.</div>`;
+    }
+  </script>
+</body>
+</html>

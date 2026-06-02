@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amber WeChat GTM Presentation - Emily Fan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0f19;
+      color: #f3f4f6;
+      overflow: hidden;
+    }
+    .slide {
+      scroll-snap-align: start;
+      flex-shrink: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      position: relative;
+      background: radial-gradient(circle at 80% 20%, #1a1e2e 0%, #0b0f19 70%);
+    }
+    .slides-container {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      width: 600vw;
+      height: 100vh;
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #FF9900 0%, #e07b00 100%);
+      box-shadow: 0 4px 20px rgba(255, 153, 0, 0.3);
+    }
+    .btn-amber:hover {
+      background: linear-gradient(135deg, #ffaa22 0%, #f08c00 100%);
+      box-shadow: 0 6px 24px rgba(255, 153, 0, 0.45);
+    }
+    .text-glow {
+      text-shadow: 0 0 30px rgba(255, 153, 0, 0.3);
+    }
+    .card-dark {
+      background: rgba(22, 28, 45, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+    }
+    .progress-bar {
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- Main Slides Frame -->
+  <div class="slides-container" id="slidesContainer">
+    
+    <!-- Slide 1: AMBER CHINA GTM (Title / Thesis) -->
+    <div class="slide px-8 py-12 md:px-20 md:py-16">
+      <div class="flex justify-between items-center w-full">
+        <span class="text-xs uppercase tracking-widest text-[#FF9900] font-semibold">Slide 1 / 6</span>
+        <a href="https://amber-home-finder.lovable.app/" target="_blank" class="text-xs px-3 py-1.5 rounded-full card-dark border border-orange-500/30 text-glow text-[#FF9900] flex items-center gap-1.5 hover:bg-orange-500/10 transition-all">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Lovable Demo App
+        </a>
+      </div>
+      
+      <div class="max-w-5xl mx-auto w-full my-auto flex flex-col gap-6 md:gap-8">
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white">
+          AMBER <span class="text-[#FF9900] text-glow">CHINA</span> GTM
+        </h1>
+        <p class="text-lg md:text-2xl text-gray-300 font-light max-w-3xl leading-relaxed">
+          WeChat is not a smaller website.<br/>
+          <span class="font-normal text-white">It is a localized conversion operating system for anxious, high-stakes Chinese student renters.</span>
+        </p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+          <div class="p-6 rounded-2xl card-dark">
+            <span class="text-xs uppercase tracking-wider text-gray-400 font-semibold block mb-2">Amber Today</span>
+            <p class="text-base text-gray-200">Clean, search-first, spacious, asynchronous.</p>
+          </div>
+          <div class="p-6 rounded-2xl card-dark border-l-4 border-l-[#FF9900]">
+            <span class="text-xs uppercase tracking-wider text-[#FF9900] font-semibold block mb-2">WeChat Need</span>
+            <p class="text-base text-gray-200">Dense, guided, proof-heavy, synchronous.</p>
+          </div>
+        </div>
+        
+        <div class="mt-4 p-6 rounded-2xl bg-gradient-to-r from-orange-950/20 to-transparent border border-orange-500/10">
+          <h3 class="text-sm uppercase tracking-wider text-[#FF9900] font-bold mb-1">INTERVIEW THESIS</h3>
+          <p class="text-base text-gray-300 leading-relaxed">
+            Emily translates China-market behavior into measurable product architecture the India team can build.<br/>
+            <span class="text-xs text-gray-400 block mt-2 font-semibold uppercase tracking-wider">Defensive posture: show strategy and low-fi journey, lock execution math and production kits.</span>
+          </p>
+        </div>
+      </div>
+      
+      <!-- Footer Lock -->
+      <div class="flex justify-between items-center w-full text-[10px] md:text-xs text-gray-500 border-t border-gray-800/60 pt-4 mt-auto">
+        <span>Emily Fan | Amber AI TPM Case</span>
+        <span class="text-right text-[#FF9900]/60 max-w-md hidden md:inline">Proprietary Asset of Emily Fan | Paid Consultation Available</span>
+      </div>
+    </div>
+
+    <!-- Slide 2: MISMATCH (Amber Web/App vs Travel MP) -->
+    <div class="slide px-8 py-12 md:px-20 md:py-16">
+      <div class="flex justify-between items-center w-full">
+        <span class="text-xs uppercase tracking-widest text-[#FF9900] font-semibold">Slide 2 / 6</span>
+        <span class="text-xs text-gray-400">Context Diagnostics</span>
+      </div>
+      
+      <div class="max-w-5xl mx-auto w-full my-auto flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white uppercase">MISMATCH</h2>
+          <p class="text-sm md:text-base text-gray-400 max-w-3xl">
+            Amber's screens are polished, but the first action is still too blank. Screenshots show brand credibility; the gap is how Chinese users are invited into intent.
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-2">
+          <!-- Amber Web/App Profile -->
+          <div class="p-6 rounded-2xl card-dark flex flex-col justify-between">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-gray-400 font-bold block mb-4 border-b border-gray-800 pb-2">Amber Web/App (Asynchronous)</span>
+              <ul class="flex flex-col gap-3">
+                <li class="flex items-center gap-3 text-sm text-gray-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                  Single blank search bar (High entry friction)
+                </li>
+                <li class="flex items-center gap-3 text-sm text-gray-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                  Long vertical listings (High scroll abandon)
+                </li>
+                <li class="flex items-center gap-3 text-sm text-gray-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                  Static support blocks (Isolated workflows)
+                </li>
+                <li class="flex items-center gap-3 text-sm text-gray-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                  Asynchronous enquiry CTAs (High drop-off rate)
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- Native Chinese Travel MP Model -->
+          <div class="p-6 rounded-2xl card-dark border border-orange-500/20 flex flex-col justify-between">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-[#FF9900] font-bold block mb-4 border-b border-orange-950/40 pb-2">Travel MP Model (Qunar-style Synchronous)</span>
+              <ul class="flex flex-col gap-3">
+                <li class="flex items-center gap-3 text-sm text-gray-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  No-scroll icon category grid (Instant entry)
+                </li>
+                <li class="flex items-center gap-3 text-sm text-gray-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  Segment tab matrix (UK vs. Global stays toggle)
+                </li>
+                <li class="flex items-center gap-3 text-sm text-gray-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  Front-center promotions (Clear incentive anchor)
+                </li>
+                <li class="flex items-center gap-3 text-sm text-gray-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  Floating urgency triggers (Dynamic dwell-time popups)
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 rounded-xl bg-orange-950/10 border border-orange-500/10 text-center">
+          <p class="text-xs text-[#FF990a0] uppercase tracking-wider font-semibold">
+            Proprietary framework of Emily Fan. To explore full execution rules, prompt weights, and routing thresholds, please book a paid consultation session.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Footer Lock -->
+      <div class="flex justify-between items-center w-full text-[10px] md:text-xs text-gray-500 border-t border-gray-800/60 pt-4 mt-auto">
+        <span>Emily Fan | Amber AI TPM Case</span>
+        <span class="text-right text-[#FF9900]/60 max-w-md hidden md:inline">Proprietary Asset of Emily Fan | Paid Consultation Available</span>
+      </div>
+    </div>
+
+    <!-- Slide 3: DEMO MANDATE (Navigation & Localization Screen Map) -->
+    <div class="slide px-8 py-12 md:px-20 md:py-16">
+      <div class="flex justify-between items-center w-full">
+        <span class="text-xs uppercase tracking-widest text-[#FF9900] font-semibold">Slide 3 / 6</span>
+        <span class="text-xs text-gray-400">Demo Localization Scope</span>
+      </div>
+      
+      <div class="max-w-5xl mx-auto w-full my-auto flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white uppercase">DEMO MANDATE</h2>
+          <p class="text-sm md:text-base text-gray-400 max-w-3xl">
+            English-first UI lets Amber team judge logic while preserving Chinese localization. Every screen has a permanent top-right EN / 中文 toggle.
+          </p>
+        </div>
+        
+        <!-- Screen Mapping Table -->
+        <div class="overflow-x-auto rounded-2xl border border-gray-800/60 mt-2">
+          <table class="w-full text-left border-collapse bg-[#121624]/40">
+            <thead>
+              <tr class="border-b border-gray-800 text-xs uppercase tracking-wider text-gray-400">
+                <th class="p-4 font-bold">Screen View</th>
+                <th class="p-4 font-bold">Localization Token</th>
+                <th class="p-4 font-bold">Component Mapping</th>
+                <th class="p-4 font-bold">Desired Action</th>
+              </tr>
+            </thead>
+            <tbody class="text-sm text-gray-300">
+              <tr class="border-b border-gray-800/40 hover:bg-gray-800/20 transition-colors">
+                <td class="p-4 font-semibold text-white">Home</td>
+                <td class="p-4 text-[#FF9900]">EN / 中文</td>
+                <td class="p-4">Category grid</td>
+                <td class="p-4">
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs border border-emerald-500/20">Start</span>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-800/40 hover:bg-gray-800/20 transition-colors">
+                <td class="p-4 font-semibold text-white">Listings</td>
+                <td class="p-4 text-[#FF9900]">EN / 中文</td>
+                <td class="p-4">Peer proof</td>
+                <td class="p-4">
+                  <span class="px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs border border-blue-500/20">Compare</span>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-800/40 hover:bg-gray-800/20 transition-colors">
+                <td class="p-4 font-semibold text-white">Detail</td>
+                <td class="p-4 text-[#FF9900]">EN / 中文</td>
+                <td class="p-4">Room + offer</td>
+                <td class="p-4">
+                  <span class="px-2.5 py-1 rounded-full bg-[#FF9900]/10 text-[#FF9900] text-xs border border-[#FF9900]/20">Book</span>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-800/40 hover:bg-gray-800/20 transition-colors">
+                <td class="p-4 font-semibold text-white">Chat</td>
+                <td class="p-4 text-[#FF9900]">EN / 中文</td>
+                <td class="p-4">AI intake</td>
+                <td class="p-4">
+                  <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs border border-purple-500/20">Reply</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-800/20 transition-colors">
+                <td class="p-4 font-semibold text-white">Cohort</td>
+                <td class="p-4 text-[#FF9900]">EN / 中文</td>
+                <td class="p-4">QR gateway</td>
+                <td class="p-4">
+                  <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs border border-amber-500/20">Join</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-4 rounded-xl bg-orange-950/10 border border-orange-500/10 text-center">
+          <p class="text-xs text-[#FF9900] uppercase tracking-wider font-semibold">
+            Proprietary framework of Emily Fan. To explore full execution rules, prompt weights, and routing thresholds, please book a paid consultation session.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Footer Lock -->
+      <div class="flex justify-between items-center w-full text-[10px] md:text-xs text-gray-500 border-t border-gray-800/60 pt-4 mt-auto">
+        <span>Emily Fan | Amber AI TPM Case</span>
+        <span class="text-right text-[#FF9900]/60 max-w-md hidden md:inline">Proprietary Asset of Emily Fan | Paid Consultation Available</span>
+      </div>
+    </div>
+
+    <!-- Slide 4: JOURNEY (User Experience Pipeline) -->
+    <div class="slide px-8 py-12 md:px-20 md:py-16">
+      <div class="flex justify-between items-center w-full">
+        <span class="text-xs uppercase tracking-widest text-[#FF9900] font-semibold">Slide 4 / 6</span>
+        <span class="text-xs text-gray-400">Target User Pipeline</span>
+      </div>
+      
+      <div class="max-w-5xl mx-auto w-full my-auto flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white uppercase">JOURNEY</h2>
+          <p class="text-sm md:text-base text-gray-400 max-w-3xl">
+            The full user journey shifts from search friction to guided conversion. A clickable HTML demo app shows behavior without giving away production UI details.
+          </p>
+        </div>
+        
+        <!-- Horizontal Journey Timeline -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mt-2">
+          <div class="p-5 rounded-2xl card-dark flex flex-col gap-2 relative">
+            <span class="text-xs uppercase tracking-wider text-[#FF9900] font-bold">1. Discover</span>
+            <p class="text-sm text-gray-300">No-scroll 4x2 anxiety-specific grid</p>
+          </div>
+          <div class="p-5 rounded-2xl card-dark flex flex-col gap-2 relative">
+            <span class="text-xs uppercase tracking-wider text-[#FF9900] font-bold">2. Validate</span>
+            <p class="text-sm text-gray-300">Peer-proof feed with vlog and transit tags</p>
+          </div>
+          <div class="p-5 rounded-2xl card-dark flex flex-col gap-2 relative">
+            <span class="text-xs uppercase tracking-wider text-[#FF9900] font-bold">3. Choose</span>
+            <p class="text-sm text-gray-300">Room card + Amber offers</p>
+          </div>
+          <div class="p-5 rounded-2xl card-dark flex flex-col gap-2 relative">
+            <span class="text-xs uppercase tracking-wider text-[#FF9900] font-bold">4. Convert</span>
+            <p class="text-sm text-gray-300">Conversational progressive intake</p>
+          </div>
+          <div class="p-5 rounded-2xl card-dark flex flex-col gap-2 relative">
+            <span class="text-xs uppercase tracking-wider text-[#FF9900] font-bold">5. Retain</span>
+            <p class="text-sm text-gray-300">Private-domain cohort gateway</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-orange-950/20 border border-orange-500/15">
+          <p class="text-xs text-gray-400 leading-relaxed">
+            <strong class="text-[#FF9900] uppercase tracking-wider">Proprietary asset of Emily Fan:</strong> Visual clutter math, prompt weights, routing rules, compliance filters, and cohort decay models are protected. Book a paid consultation session to unlock.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Footer Lock -->
+      <div class="flex justify-between items-center w-full text-[10px] md:text-xs text-gray-500 border-t border-gray-800/60 pt-4 mt-auto">
+        <span>Emily Fan | Amber AI TPM Case</span>
+        <span class="text-right text-[#FF9900]/60 max-w-md hidden md:inline">Proprietary Asset of Emily Fan | Paid Consultation Available</span>
+      </div>
+    </div>
+
+    <!-- Slide 5: DATA SCIENCE (Instrumentation & Growth Loop) -->
+    <div class="slide px-8 py-12 md:px-20 md:py-16">
+      <div class="flex justify-between items-center w-full">
+        <span class="text-xs uppercase tracking-widest text-[#FF9900] font-semibold">Slide 5 / 6</span>
+        <span class="text-xs text-gray-400">Analytics Infrastructure</span>
+      </div>
+      
+      <div class="max-w-5xl mx-auto w-full my-auto flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white uppercase">DATA SCIENCE</h2>
+          <p class="text-sm md:text-base text-gray-400 max-w-3xl">
+            Localization becomes measurable when the MP is instrumented as a growth loop.
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-2">
+          <!-- Funnel Telemetry Metrics -->
+          <div class="p-6 rounded-2xl card-dark">
+            <span class="text-xs uppercase tracking-widest text-gray-400 font-bold block mb-4 border-b border-gray-800 pb-2">Behavioral Telemetry Points</span>
+            <div class="flex flex-col gap-4">
+              <div class="flex justify-between items-center text-sm border-b border-gray-800/40 pb-2">
+                <span class="text-gray-300">First-fold taps</span>
+                <span class="text-xs bg-[#FF9900]/10 text-[#FF9900] px-2.5 py-1 rounded border border-[#FF9900]/20 font-mono">Category grid intent creation</span>
+              </div>
+              <div class="flex justify-between items-center text-sm border-b border-gray-800/40 pb-2">
+                <span class="text-gray-300">Segment switches</span>
+                <span class="text-xs bg-[#FF9900]/10 text-[#FF9900] px-2.5 py-1 rounded border border-[#FF9900]/20 font-mono">Destination/context demand</span>
+              </div>
+              <div class="flex justify-between items-center text-sm border-b border-gray-800/40 pb-2">
+                <span class="text-gray-300">Dwell &gt; $15\text{s}$</span>
+                <span class="text-xs bg-[#FF9900]/10 text-[#FF9900] px-2.5 py-1 rounded border border-[#FF9900]/20 font-mono">Pricing/policy hesitation</span>
+              </div>
+              <div class="flex justify-between items-center text-sm border-b border-gray-800/40 pb-2">
+                <span class="text-gray-300">Chat handoff</span>
+                <span class="text-xs bg-[#FF9900]/10 text-[#FF9900] px-2.5 py-1 rounded border border-[#FF9900]/20 font-mono">High-intent escalation</span>
+              </div>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-gray-300">QR scans</span>
+                <span class="text-xs bg-[#FF9900]/10 text-[#FF9900] px-2.5 py-1 rounded border border-[#FF9900]/20 font-mono">Cohort retention entry</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Core Validation Loop -->
+          <div class="p-6 rounded-2xl card-dark border-l-4 border-l-[#FF9900] flex flex-col justify-between">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-[#FF9900] font-bold block mb-4 border-b border-orange-950/40 pb-2">The Closed Growth Engine</span>
+              <div class="flex items-center gap-3 justify-center py-6 text-glow text-xl font-mono text-white text-center">
+                Observe <span class="text-[#FF9900]">→</span> classify <span class="text-[#FF9900]">→</span> route <span class="text-[#FF9900]">→</span> measure <span class="text-[#FF9900]">→</span> recalibrate
+              </div>
+              <p class="text-sm text-gray-300 leading-relaxed mt-2">
+                The UX is judged directly by conversion lift, support load optimizations, moderation quality indexes, and subsequent cohort retention.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-orange-950/10 border border-orange-500/10 text-center">
+          <p class="text-xs text-[#FF9900] uppercase tracking-wider font-semibold">
+            Proprietary framework of Emily Fan. To explore full execution rules, prompt weights, and routing thresholds, please book a paid consultation session.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Footer Lock -->
+      <div class="flex justify-between items-center w-full text-[10px] md:text-xs text-gray-500 border-t border-gray-800/60 pt-4 mt-auto">
+        <span>Emily Fan | Amber AI TPM Case</span>
+        <span class="text-right text-[#FF9900]/60 max-w-md hidden md:inline">Proprietary Asset of Emily Fan | Paid Consultation Available</span>
+      </div>
+    </div>
+
+    <!-- Slide 6: EMILY FAN (Action Plan & Execution Close) -->
+    <div class="slide px-8 py-12 md:px-20 md:py-16">
+      <div class="flex justify-between items-center w-full">
+        <span class="text-xs uppercase tracking-widest text-[#FF9900] font-semibold">Slide 6 / 6</span>
+        <span class="text-xs text-gray-400">Roadmap & Execution</span>
+      </div>
+      
+      <div class="max-w-5xl mx-auto w-full my-auto flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white uppercase">EMILY FAN</h2>
+          <p class="text-sm md:text-base text-gray-400 max-w-3xl">
+            Sits directly at the bridge between Chinese user behavior and Amber's global product engine.
+          </p>
+        </div>
+        
+        <!-- Execution Roadmap Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-2">
+          <div class="p-6 rounded-2xl card-dark border-t-2 border-t-gray-500">
+            <span class="text-xs uppercase tracking-widest text-gray-400 font-bold block mb-2">30 Days</span>
+            <p class="text-sm text-gray-300">Funnel diagnosis, screenshot-to-WeChat gap audit, event taxonomy definition.</p>
+          </div>
+          <div class="p-6 rounded-2xl card-dark border-t-2 border-t-[#FF9900]">
+            <span class="text-xs uppercase tracking-widest text-[#FF9900] font-bold block mb-2">60 Days</span>
+            <p class="text-sm text-gray-300">Low-risk experiments across category density, campaign banners, peer proof, and chat intake.</p>
+          </div>
+          <div class="p-6 rounded-2xl card-dark border-t-2 border-t-emerald-500">
+            <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold block mb-2">90 Days</span>
+            <p class="text-sm text-gray-300">Advisor routing, video moderation, cohort community build, and Amber+ upsell loops.</p>
+          </div>
+        </div>
+
+        <div class="mt-4 p-5 rounded-2xl bg-gradient-to-r from-orange-950/30 to-transparent border border-orange-500/20 text-center">
+          <p class="text-sm text-gray-200">
+            <strong class="text-[#FF9900] uppercase tracking-wider font-bold">Conclusion:</strong> Hire Emily into product leadership or engage Fuzzylogic Tech’s consultation for complete execution architecture.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Footer Lock -->
+      <div class="flex justify-between items-center w-full text-[10px] md:text-xs text-gray-500 border-t border-gray-800/60 pt-4 mt-auto">
+        <span>Emily Fan | Amber AI TPM Case</span>
+        <span class="text-right text-[#FF9900]/60 max-w-md hidden md:inline">Proprietary Asset of Emily Fan | Paid Consultation Available</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Global Slide Controls Navigation Bar -->
+  <div class="fixed bottom-0 left-0 w-full p-4 md:p-6 bg-[#0b0f19]/90 border-t border-gray-900 backdrop-blur-md flex justify-between items-center z-50">
+    <div class="flex gap-2">
+      <button onclick="prevSlide()" class="p-2 rounded-lg card-dark hover:bg-gray-800/40 text-gray-400 hover:text-white transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button onclick="nextSlide()" class="p-2 rounded-lg card-dark hover:bg-gray-800/40 text-gray-400 hover:text-white transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    
+    <!-- Visual Indicator Nodes -->
+    <div class="flex gap-2" id="dotsContainer"></div>
+    
+    <div class="text-xs text-gray-400 font-mono" id="slideIndicator">1 / 6</div>
+  </div>
+
+  <!-- Global Slide Progress Ribbon -->
+  <div class="fixed top-0 left-0 h-1 bg-[#FF9900] progress-bar z-50" style="width: 16.66%;"></div>
+
+  <script>
+    const container = document.getElementById('slidesContainer');
+    const totalSlides = 6;
+    let currentSlide = 0;
+    
+    // Build Navigation Dots
+    const dotsContainer = document.getElementById('dotsContainer');
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('div');
+      dot.className = `w-2 h-2 rounded-full cursor-pointer transition-all duration-300 ${i === 0 ? 'bg-[#FF9900] w-6' : 'bg-gray-700'}`;
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+    
+    function updateProgress() {
+      container.style.transform = `translateX(-${currentSlide * 100}vw)`;
+      
+      // Update Dot States
+      const dots = dotsContainer.children;
+      for (let i = 0; i < totalSlides; i++) {
+        if (i === currentSlide) {
+          dots[i].className = 'w-2 h-2 rounded-full cursor-pointer transition-all duration-300 bg-[#FF9900] w-6';
+        } else {
+          dots[i].className = 'w-2 h-2 rounded-full cursor-pointer transition-all duration-300 bg-gray-700';
+        }
+      }
+      
+      // Update Slide Counter
+      document.getElementById('slideIndicator').textContent = `${currentSlide + 1} / ${totalSlides}`;
+      
+      // Update Progress Ribbon Width
+      const percentage = ((currentSlide + 1) / totalSlides) * 100;
+      document.querySelector('.progress-bar').style.width = `${percentage}%`;
+    }
+    
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateProgress();
+      }
+    }
+    
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateProgress();
+      }
+    }
+    
+    function goToSlide(index) {
+      currentSlide = index;
+      updateProgress();
+    }
+    
+    // Keyboard Event Handlers
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+      }
+    });
+
+    // Touch Swiping Handlers for Mobile Web
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    window.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      if (touchStartX - touchEndX > swipeThreshold) {
+        nextSlide();
+      } else if (touchEndX - touchStartX > swipeThreshold) {
+        prevSlide();
+      }
+    }
+  </script>
+</body>
+</html>
